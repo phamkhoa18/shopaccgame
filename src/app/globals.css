@@ -1,26 +1,252 @@
 @import "tailwindcss";
 
+/* ============================================
+   SHOPACCGAME - GLOBAL DESIGN SYSTEM
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Colors - Gaming Red */
+  --primary: #FF4655;
+  --primary-hover: #FF1F33;
+  --primary-dark: #E1001A;
+  --primary-light: #FFE5E8;
+  --accent-glow: rgba(255, 70, 85, 0.4);
+
+  /* Background */
+  --bg-main: #EFF3F8;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-header: #FFFFFF;
+  --bg-footer: #1E293B;
+
+  /* Accent Colors */
+  --accent-green: #22C55E;
+  --accent-green-light: #DCFCE7;
+  --accent-purple: #A855F7;
+  --accent-purple-light: #F3E8FF;
+  --accent-orange: var(--accent-orange);
+  --accent-orange-light: #FFF7ED;
+  --accent-blue: #3B82F6;
+  --accent-blue-light: #DBEAFE;
+  --accent-yellow: #EAB308;
+  --accent-pink: #EC4899;
+  --accent-cyan: #06B6D4;
+
+  /* Text Colors */
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --text-white: #FFFFFF;
+
+  /* Borders & Shadows */
+  --border-color: #E2E8F0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+  --bg-header: #ffffff;
+  --bg-header-scrolled: rgba(255, 255, 255, 0.85);
+  --header-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark mode variables */
+[data-theme="dark"] {
+  --bg-main: #0F172A;
+  --bg-card: #1E293B;
+  --bg-card-hover: #334155;
+  --bg-header: rgba(15, 23, 42, 0.9);
+  --bg-header-scrolled: rgba(15, 23, 42, 0.7);
+  --header-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border-color: rgba(255, 255, 255, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Ant Design Overrides */
+.ant-btn-primary {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 4px 14px 0 var(--accent-glow) !important;
+  transition: all 0.3s ease !important;
+}
+.ant-btn-primary:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  box-shadow: 0 6px 20px 0 var(--accent-glow) !important;
+  transform: translateY(-2px);
+}
+
+/* Gaming Effects */
+.gaming-glitch {
+  position: relative;
+}
+.gaming-glitch:hover::before {
+  content: attr(data-text);
+  position: absolute;
+  left: -2px;
+  text-shadow: 1px 0 var(--accent-blue);
+  top: 0;
+  color: var(--primary);
+  background: transparent;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+  animation: noise-anim-2 3s infinite linear alternate-reverse;
+}
+@keyframes noise-anim-2 {
+  0% { clip: rect(10px, 9999px, 86px, 0); }
+  5% { clip: rect(12px, 9999px, 14px, 0); }
+  10% { clip: rect(4px, 9999px, 48px, 0); }
+  15% { clip: rect(69px, 9999px, 12px, 0); }
+  20% { clip: rect(98px, 9999px, 84px, 0); }
+  25% { clip: rect(4px, 9999px, 49px, 0); }
+  30% { clip: rect(71px, 9999px, 86px, 0); }
+  35% { clip: rect(32px, 9999px, 10px, 0); }
+  40% { clip: rect(92px, 9999px, 60px, 0); }
+  45% { clip: rect(12px, 9999px, 90px, 0); }
+  50% { clip: rect(46px, 9999px, 34px, 0); }
+  55% { clip: rect(82px, 9999px, 20px, 0); }
+  60% { clip: rect(2px, 9999px, 78px, 0); }
+  65% { clip: rect(46px, 9999px, 98px, 0); }
+  70% { clip: rect(12px, 9999px, 54px, 0); }
+  75% { clip: rect(86px, 9999px, 4px, 0); }
+  80% { clip: rect(2px, 9999px, 90px, 0); }
+  85% { clip: rect(34px, 9999px, 20px, 0); }
+  90% { clip: rect(66px, 9999px, 86px, 0); }
+  95% { clip: rect(10px, 9999px, 2px, 0); }
+  100% { clip: rect(78px, 9999px, 46px, 0); }
+}
+
+/* Section Title Styles */
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: var(--primary);
+  text-align: center;
+  position: relative;
+  padding-bottom: 12px;
+  margin-bottom: 2rem;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, var(--primary), var(--accent-orange));
+  border-radius: 9999px;
+}
+
+/* Card hover animation class */
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid transparent;
+}
+.card-hover:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 10px 25px -5px var(--accent-glow);
+  border-color: var(--primary);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Online pulse animation */
+@keyframes pulse-online {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.pulse-online {
+  animation: pulse-online 2s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Swiper overrides */
+.swiper-pagination-bullet-active {
+  background: var(--primary) !important;
+}
+
+/* Image zoom on hover */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* Badge animations */
+@keyframes badge-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Flash sale pulse */
+@keyframes flash-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+.flash-sale-pulse {
+  animation: flash-pulse 2s ease-in-out infinite;
 }
